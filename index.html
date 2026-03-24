@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🎉 Happy 18th Birthday! 🎂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Container utama */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Kartu ucapan */
+        .birthday-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            animation: slideUp 0.8s ease-out;
+            backdrop-filter: blur(5px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Efek glitter */
+        .glitter {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(255,215,0,0.1) 0px,
+                rgba(255,215,0,0.1) 2px,
+                transparent 2px,
+                transparent 8px
+            );
+        }
+        
+        /* Emoji animasi */
+        .emoji {
+            font-size: 80px;
+            animation: bounce 0.5s ease infinite;
+            display: inline-block;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        /* Judul */
+        h1 {
+            font-size: 3em;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+            animation: titleGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 0 0 10px rgba(245,87,108,0.3); }
+            50% { text-shadow: 0 0 25px rgba(245,87,108,0.6); }
+        }
+        
+        /* Angka 18 besar */
+        .big-eighteen {
+            font-size: 120px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+            animation: scalePulse 1s ease-in-out infinite;
+        }
+        
+        @keyframes scalePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        /* Pesan ucapan */
+        .message {
+            font-size: 1.2em;
+            color: #333;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        
+        /* Tombol confetti */
+        .celebrate-btn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: none;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-weight: bold;
+        }
+        
+        .celebrate-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(245,87,108,0.4);
+        }
+        
+        /* Balon animasi */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 50px;
+            height: 70px;
+            background: radial-gradient(circle at 30% 30%, #ff6b6b, #c92a2a);
+            border-radius: 50%;
+            animation: floatBalloon 8s ease-in-out infinite;
+            z-index: 1;
+        }
+        
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: #666;
+        }
+        
+        .balloon::before {
+            content: '🎈';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 20px;
+        }
+        
+        @keyframes floatBalloon {
+            0% {
+                bottom: -100px;
+                opacity: 1;
+            }
+            80% {
+                opacity: 1;
+            }
+            100% {
+                bottom: 100%;
+                opacity: 0;
+            }
+        }
+        
+        /* Kue ulang tahun */
+        .cake {
+            margin: 30px 0;
+            cursor: pointer;
+        }
+        
+        .cake-layer {
+            background: #f4a261;
+            height: 40px;
+            margin: 0 auto;
+            border-radius: 10px;
+        }
+        
+        .layer1 { width: 200px; background: #e9c46a; }
+        .layer2 { width: 160px; background: #f4a261; margin-top: -5px; }
+        .layer3 { width: 120px; background: #e76f51; margin-top: -5px; }
+        
+        .candle {
+            width: 15px;
+            height: 50px;
+            background: #ff6b6b;
+            margin: 0 auto;
+            position: relative;
+            top: -45px;
+            border-radius: 5px;
+            animation: candleFlicker 0.1s infinite;
+        }
+        
+        .flame {
+            width: 12px;
+            height: 20px;
+            background: radial-gradient(circle, #ffaa33, #ff6600);
+            border-radius: 50% 50% 50% 50%;
+            position: absolute;
+            top: -20px;
+            left: 1.5px;
+            animation: flicker 0.2s infinite;
+        }
+        
+        @keyframes flicker {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.9; }
+        }
+        
+        @keyframes candleFlicker {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(1px); }
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #888;
+            font-size: 0.9em;
+        }
+        
+        /* Musik kontrol */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 24px;
+            backdrop-filter: blur(5px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            .birthday-card {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            .big-eighteen {
+                font-size: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="birthday-card">
+            <div class="glitter"></div>
+            <div class="emoji">🎉🎂🥳</div>
+            
+            <h1>HAPPY 18th BIRTHDAY!</h1>
+            
+            <div class="big-eighteen">18</div>
+            
+            <div class="cake" id="cake">
+                <div class="cake-layer layer1"></div>
+                <div class="cake-layer layer2"></div>
+                <div class="cake-layer layer3"></div>
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+            </div>
+            
+            <div class="message">
+                🎊 <strong>Selamat! Kamu sekarang resmi DEWASA! 🎊<br><br>
+                Semoga di usia ke-18 ini, semua impianmu mulai terwujud,<br>
+                hidupmu semakin berwarna, dan kebahagiaan selalu menyertaimu!<br><br>
+                ✨ Happy Birthday! ✨</strong>
+            </div>
+            
+            <button class="celebrate-btn" onclick="startCelebration()">
+                🎉 Rayakan! 🎉
+            </button>
+            
+            <div class="footer">
+                <span>❤️ From someone who cares about you ❤️</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="music-control" id="musicControl" onclick="toggleMusic()">
+        🔈
+    </div>
+    
+    <audio id="birthdayMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="cheerSound">
+        <source src="https://www.myinstants.com/media/sounds/applause.mp3" type="audio/mpeg">
+    </audio>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+    <script>
+        // Variabel untuk balon
+        let balloonInterval;
+        let musicPlaying = false;
+        const music = document.getElementById('birthdayMusic');
+        const cheer = document.getElementById('cheerSound');
+        
+        // Fungsi confetti
+        function shootConfetti() {
+            canvasConfetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff0000', '#ffaa00', '#ff6600', '#ff00ff', '#00ff00', '#00aaff']
+            });
+        }
+        
+        function heavyConfetti() {
+            canvasConfetti({
+                particleCount: 300,
+                spread: 100,
+                origin: { y: 0.5 },
+                startVelocity: 25,
+                colors: ['#ff0000', '#ffaa00', '#ff6600', '#ff00ff', '#00ff00', '#00aaff', '#ffd700']
+            });
+            
+            setTimeout(() => {
+                canvasConfetti({
+                    particleCount: 200,
+                    spread: 120,
+                    origin: { y: 0.3, x: 0.2 }
+                });
+                canvasConfetti({
+                    particleCount: 200,
+                    spread: 120,
+                    origin: { y: 0.3, x: 0.8 }
+                });
+            }, 150);
+        }
+        
+        function startFireworks() {
+            let duration = 3000;
+            let end = Date.now() + duration;
+            
+            (function frame() {
+                canvasConfetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff0000', '#ffaa00']
+                });
+                canvasConfetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff6600', '#ff00ff']
+                });
+                
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+        
+        // Buat balon
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffeaa7', '#dfe6e9', '#ffb6c1'];
+            balloon.style.background = `radial-gradient(circle at 30% 30%, ${colors[Math.floor(Math.random() * colors.length)]}, ${colors[Math.floor(Math.random() * colors.length)]})`;
+            balloon.style.left = Math.random() * window.innerWidth + 'px';
+            balloon.style.animationDuration = 5 + Math.random() * 5 + 's';
+            balloon.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(balloon);
+            
+            setTimeout(() => {
+                balloon.remove();
+            }, 10000);
+        }
+        
+        function startBalloons() {
+            if (balloonInterval) clearInterval(balloonInterval);
+            for(let i = 0; i < 10; i++) {
+                setTimeout(() => createBalloon(), i * 300);
+            }
+            balloonInterval = setInterval(() => createBalloon(), 1500);
+        }
+        
+        function stopBalloons() {
+            if (balloonInterval) {
+                clearInterval(balloonInterval);
+                balloonInterval = null;
+            }
+            const balloons = document.querySelectorAll('.balloon');
+            balloons.forEach(b => b.remove());
+        }
+        
+        // Fungsi utama perayaan
+        function startCelebration() {
+            // Confetti bertubi-tubi
+            shootConfetti();
+            setTimeout(() => shootConfetti(), 200);
+            setTimeout(() => heavyConfetti(), 500);
+            setTimeout(() => startFireworks(), 1000);
+            setTimeout(() => heavyConfetti(), 2000);
+            setTimeout(() => shootConfetti(), 3000);
+            
+            // Balon
+            startBalloons();
+            
+            // Suara tepuk tangan
+            try {
+                cheer.play();
+            } catch(e) { console.log('Audio autoplay blocked'); }
+            
+            // Efek getar (jika di Android)
+            if (navigator.vibrate) {
+                navigator.vibrate([200, 100, 200]);
+            }
+            
+            // Animasi tambahan pada cake
+            const cake = document.getElementById('cake');
+            cake.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                cake.style.transform = 'scale(1)';
+            }, 500);
+            
+            // Alert perayaan (opsional)
+            setTimeout(() => {
+                alert('🎉 SELAMAT ULANG TAHUN KE-18! 🎉\n\nSemoga menjadi pribadi yang lebih dewasa dan sukses selalu! 🥳🎂');
+            }, 500);
+        }
+        
+        // Toggle musik
+        function toggleMusic() {
+            const control = document.getElementById('musicControl');
+            if (musicPlaying) {
+                music.pause();
+                control.innerHTML = '🔈';
+                musicPlaying = false;
+            } else {
+                music.play().catch(e => console.log('Audio play failed'));
+                control.innerHTML = '🔊';
+                musicPlaying = true;
+            }
+        }
+        
+        // Auto play musik (perlu interaksi user)
+        document.body.addEventListener('click', function initAudio() {
+            if (!musicPlaying) {
+                music.play().catch(e => console.log('Auto-play blocked, click button'));
+            }
+        }, { once: true });
+        
+        // Balon otomatis saat load
+        setTimeout(() => {
+            startBalloons();
+            shootConfetti();
+        }, 500);
+        
+        // Animasi angka 18
+        const eighteen = document.querySelector('.big-eighteen');
+        let count = 0;
+        const target = 18;
+        function animateNumber() {
+            if (count <= target) {
+                eighteen.textContent = count;
+                count++;
+                setTimeout(animateNumber, 100);
+            } else {
+                eighteen.textContent = '18';
+            }
+        }
+        animateNumber();
+        
+        // Tambah efek klik di mana saja
+        document.body.addEventListener('click', function(e) {
+            if (e.target.classList && e.target.classList.contains('celebrate-btn')) return;
+            canvasConfetti({
+                particleCount: 30,
+                spread: 45,
+                origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }
+            });
+        });
+        
+        console.log('🎉 Selamat Ulang Tahun! 🎂');
+    </script>
+</body>
+  </html>
